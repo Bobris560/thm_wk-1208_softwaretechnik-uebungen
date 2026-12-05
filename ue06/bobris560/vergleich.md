@@ -105,21 +105,31 @@ Agenten-Versionen, ich hatte technische Typen wie `String` und `Date`.
 
 ## Ein System, vier Sichten
 
-<!-- Vor der nächsten Vorlesung. -->
+
 
 ### Was kommt mehrfach vor?
 
 | Element | Use-Case | Aktivität | Klassen | Zustand |
 |---|---|---|---|---|
-| … | … | … | … | … |
-
-<!-- Je Zelle: unter welchem Namen und in welcher Form das Element dort
-     vorkommt (Akteur, Use-Case, Aktion, Klasse, Zustand …), oder „—“. -->
+| Zeitfenster | nur im Namen des Use-Cases „Zeitfenster buchen“ | Teil von Aktionsnamen („Wählt ein freies Zeitfenster aus“), kein Objektknoten | Klasse „Zeitfenster“ (ohne Attribute) | Gegenstand der Zustände frei, gebucht, gesperrt …, aber im Diagramm nicht benannt |
+| Lehrperson | Akteur „Lehrende“ | Aktion „Benachrichtigt die Lehrperson“, keine Bahn | Klasse „Lehrperson“ | – |
+| Studierende | Akteur „Studierende“ | Bahn „Studentin“ | Klasse „Studierende“ | – |
+| Sprechstunde | im Namen der Use-Cases „Sprechstunde anlegen“ und „absagen“ | Aktion „Wählt eine Sprechstunde aus“ | Klasse „Sprechstunde“ | Ereignis „Sprechstunde absagen“ |
+| Buchung | Use-Case „Buchung stornieren“ | Aktion „Trägt die Buchung ein“ | Klasse „Buchung“ | Zustand „gebucht“, Ereignisse buchen und stornieren |
+| Sekretariat | Akteur „Sekretariat“ | – | Klasse „Sekretariat“ | – |
+| Anmeldung | Use-Case „Anmelden“, Akteur „Anmeldedienst“ | Aktion „Meldet sich mit dem Hochschulkonto an“ | Attribute kennung und name in Person | – |
+| Warteliste | Use-Case „Auf Warteliste setzen“ («extend») | Aktionen „Bietet … die Warteliste an“, „Setzt … auf die Warteliste“ | – | – |
 
 ### Wo passt es nicht zusammen?
 
-- …
+- Warteliste: Sie steht im Use-Case-Diagramm und (nach der Änderung) im Aktivitätsdiagramm, aber im Klassendiagramm gibt es keine Klasse dafür und im Zustandsdiagramm keinen Zustand.
+- Zustand „gesperrt“: Das Zustandsdiagramm kennt sperren und freigeben, aber im Use-Case-Diagramm gibt es dafür keinen Use-Case. Im Klassendiagramm fehlt ein Ort für den Zustand, denn „Zeitfenster“ hat keine Attribute.
+- „Beginn erreicht“: Das Zustandsdiagramm braucht den Beginn des Zeitfensters (auch für die Frist von zwei Stunden). Die Klasse „Zeitfenster“ hat keinen Beginn, nur „Sprechstunde“.
+- iCal: Im Use-Case-Diagramm lädt die Studierende die Datei herunter, im Aktivitätsdiagramm schickt der Terminplaner sie automatisch.
+- Benachrichtigen: Das Aktivitätsdiagramm hat die Aktion „Benachrichtigt die Lehrperson“, im Use-Case-Diagramm gibt es dazu keinen Use-Case, obwohl Beschreibung 1 Benachrichtigungen beim Stornieren und Absagen nennt.
+- Stornierfrist: Die Frist von zwei Stunden steht nur im Zustandsdiagramm, nicht im Use-Case „Buchung stornieren“.
+- Namen: „Lehrende“ und „Lehrperson“ bzw. „Studierende“ und „Studentin“ werden in verschiedenen Diagrammen gemischt.
 
 ### Aus „Zeitfenster“ wird „Termin“
 
-**Stellen:** … in … Dateien
+**Stellen:** [Zahl] in [Zahl] Dateien
