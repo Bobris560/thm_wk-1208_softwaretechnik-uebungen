@@ -132,4 +132,4 @@ Agenten-Versionen, ich hatte technische Typen wie `String` und `Date`.
 
 ### Aus „Zeitfenster“ wird „Termin“
 
-**Stellen:** [Zahl] in [Zahl] Dateien
+**Stellen:** 20 in 4 Dateien (`usecase.puml`, `aktivitaet.puml`, `klassen.md`, `klassen-regeln.md`). Dazu kommen die Fotos meiner Handzeichnungen, die ich neu zeichnen müsste. In `zustand.md` kommt das Wort nicht vor, obwohl das Diagramm inhaltlich betroffen ist (frei, gebucht und gesperrt sind Zustände eines Zeitfensters). Eine Textsuche allein findet also nicht alle Stellen.
