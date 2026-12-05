@@ -22,7 +22,7 @@
 - Anmeldedienst: Er ist wie bei mir ein Akteur außerhalb der Systemgrenze und
   mit "Anmelden" verbunden.
 
-**Meine Korrektur in `usecase.puml`:** …
+ `usecase.puml`:** …
 
 Meine Korrektur in `usecase.puml`:** Ich habe im Use-Case "Zeitfenster buchen"
 den Erweiterungspunkt "Sprechstunde ausgebucht" ergänzt. Ohne ihn ist nicht
