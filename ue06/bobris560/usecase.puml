@@ -1,0 +1,37 @@
+@startuml
+' Use-Case-Diagramm des Terminplaners nach Beschreibung 1 in ../fall.md
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Studierende" as Studierende
+actor "Lehrende" as Lehrende
+actor "Sekretariat" as Sekretariat
+actor "Anmeldedienst des\nRechenzentrums" as Anmeldedienst
+
+rectangle "Terminplaner" {
+  usecase "Sprechstunde anlegen" as UCAnlegen
+  usecase "Zeitfenster buchen\n--\nErweiterungspunkte\nSprechstunde ausgebucht" as UCBuchen
+  usecase "Auf Warteliste setzen" as UCWarteliste
+  usecase "Buchung stornieren" as UCStornieren
+  usecase "Sprechstunde absagen" as UCAbsagen
+  usecase "Buchung als iCal-Datei\nherunterladen" as UCIcal
+  usecase "Anmelden" as UCAnmelden
+}
+
+Studierende --> UCBuchen
+Studierende --> UCStornieren
+Studierende --> UCIcal
+Lehrende --> UCAnlegen
+Sekretariat --> UCAnlegen
+Lehrende --> UCAbsagen
+
+UCWarteliste .> UCBuchen : <<extend>>\n{Sprechstunde ausgebucht}
+
+UCBuchen .> UCAnmelden : <<include>>
+UCStornieren .> UCAnmelden : <<include>>
+UCAnlegen .> UCAnmelden : <<include>>
+UCAbsagen .> UCAnmelden : <<include>>
+
+UCAnmelden --> Anmeldedienst : prüft Anmeldung
+
+@enduml
