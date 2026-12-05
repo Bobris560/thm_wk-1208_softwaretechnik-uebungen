@@ -52,11 +52,18 @@ erkennbar, an welcher Stelle der Use-Case durch die Warteliste erweitert wird.
   "nein" statt Wächtern wie [vergeben] und [frei]. Das ist weniger
   aussagekräftig.
 
-**Die Änderung um die Warteliste:** …
 
-<!-- Schritt 7: Hat der Agent nur ergänzt, was verlangt war? Ist die neue
-     Verzweigung richtig eingefügt? -->
-
+**Die Änderung um die Warteliste:** Der Agent hat nur ergänzt, was verlangt
+war: `git diff` zeigt 9 neue Zeilen und keine entfernten. Die neue Verzweigung
+"Ist ein freies Zeitfenster vorhanden?" steht in der Schleife direkt nach
+"Zeigt die freien Zeitfenster", das ist die richtige Stelle. Bei "nein" bietet
+der Terminplaner die Warteliste an, die Studentin entscheidet, und bei Annahme
+trägt der Terminplaner sie ein. Der Zweig endet in einem Endknoten (`stop`).
+Auffällig: Das `stop` steht hinter dem inneren `endif`, der Ablauf endet also
+auch, wenn die Studentin die Warteliste ablehnt. Das hat der Agent von sich aus
+so entschieden, der Auftrag nannte nur den Fall der Annahme. Ich halte es für
+vertretbar, es ist aber eine Annahme, die man mit dem Auftraggeber klären
+müsste.
 ## Aufgabe 3 — Klassendiagramm
 
 <!-- Schritte 4 und 7: Zahl der Verstöße je Art, ohne und mit Ihren
