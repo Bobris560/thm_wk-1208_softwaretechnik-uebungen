@@ -98,12 +98,10 @@ Agenten-Versionen, ich hatte technische Typen wie `String` und `Date`.
 - Nimm keine Operationen in das Klassendiagramm auf, es ist ein Datenmodell.
 ## Aufgabe 4 — Zustandsdiagramm
 
-<!-- Schritt 5: jede Abweichung, welche der Agent gemeldet hat, mit Ihrem
-     Urteil (berechtigt / nicht berechtigt) und einem Satz Begründung. -->
 
 | Abweichung laut Agent | Urteil | Begründung |
 |---|---|---|
-| … | … | … |
+| Am Dateiende fehlt die schließende Code-Fence (drei Backticks). | berechtigt | Ohne sie wird der Mermaid-Block nicht als Diagramm gerendert; ich habe sie in `zustand.md` ergänzt. |
 
 ## Ein System, vier Sichten
 
