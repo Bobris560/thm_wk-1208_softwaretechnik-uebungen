@@ -66,26 +66,36 @@ vertretbar, es ist aber eine Annahme, die man mit dem Auftraggeber klären
 müsste.
 ## Aufgabe 3 — Klassendiagramm
 
-<!-- Schritte 4 und 7: Zahl der Verstöße je Art, ohne und mit Ihren
-     Regeln. -->
-
 | Verstoß | ohne Regeln | mit Regeln |
 |---|---|---|
-| künstliche Schlüssel | … | … |
-| technische statt fachlicher Datentypen | … | … |
-| Erfundenes (Attribute, Klassen, Operationen) | … | … |
-| fehlende oder abweichende Multiplizitäten | … | … |
-| Assoziation statt Komposition | … | … |
-
-**Was die Regeln behoben haben und was nicht:** …
-
+| künstliche Schlüssel | 0 | … |
+| technische statt fachlicher Datentypen | 0 | … |
+| Erfundenes (Attribute, Klassen, Operationen) | 0 | … |
+| fehlende oder abweichende Multiplizitäten | 0 | … |
+| Assoziation statt Komposition | 0 | … |
+**Was die Regeln behoben haben und was nicht:** Schon das Diagramm ohne Regeln
+hatte nach meiner Zählung keine Verstöße, deshalb konnten die Regeln nichts
+mehr beheben. Der Agent hatte fachliche Datentypen, keine `id`-Attribute,
+Multiplizitäten an beiden Enden und eine Komposition zwischen Sprechstunde und
+Zeitfenster. Meine Regeln haben das bestätigt, aber nicht verbessert. Ein
+möglicher Grund ist, dass opencode die Datei `AGENTS.md` im Repository
+automatisch liest und dort schon ähnliche Regeln stehen könnten. Das habe ich
+nicht geprüft. Meine Handzeichnung war dagegen schlechter als beide
+Agenten-Versionen, ich hatte technische Typen wie `String` und `Date`.
 ### Meine Regeln für Datenmodelle
 
-<!-- Schritt 5: knapp und eindeutig, als Liste. Der Agent liest diesen
-     Abschnitt in Schritt 6. -->
-
-- …
-
+- Verwende als Attribute nur Angaben, die in der Beschreibung genannt werden,
+  und erfinde keine zusätzlichen Attribute, Klassen oder Operationen.
+- Nimm keine künstlichen Schlüssel wie `id` auf, es sei denn, die Beschreibung
+  nennt sie.
+- Verwende fachliche Datentypen wie Kennung, Uhrzeit, Datum oder Raum statt
+  technischer Typen wie string, int oder date.
+- Gib an beiden Enden jeder Assoziation eine Multiplizität an, die dem Text
+  entspricht (zum Beispiel 1, 0..1, 0..* oder 1..*).
+- Zeichne eine Komposition, wenn die Teile mit dem Ganzen gelöscht werden,
+  sonst eine einfache Assoziation.
+- Zeichne eine Generalisierung, wenn Klassen gemeinsame Attribute haben.
+- Nimm keine Operationen in das Klassendiagramm auf, es ist ein Datenmodell.
 ## Aufgabe 4 — Zustandsdiagramm
 
 <!-- Schritt 5: jede Abweichung, welche der Agent gemeldet hat, mit Ihrem
