@@ -1,0 +1,35 @@
+@startuml
+' Aktivitätsdiagramm „Ein Zeitfenster buchen“ nach Beschreibung 2 in ../fall.md
+title Ein Zeitfenster buchen
+
+|Studentin|
+start
+:Wählt eine Sprechstunde aus;
+if (Noch nicht angemeldet?) then (ja)
+  :Meldet sich mit dem Hochschulkonto an;
+endif
+
+repeat
+  |Terminplaner|
+  :Zeigt die freien Zeitfenster der Sprechstunde;
+  |Studentin|
+  :Wählt ein freies Zeitfenster aus;
+  :Trägt das Anliegen ein;
+  |Terminplaner|
+  :Prüft, ob das Zeitfenster noch frei ist;
+repeat while (Zeitfenster inzwischen vergeben?) is (ja) not (nein)
+
+|Terminplaner|
+:Trägt die Buchung ein;
+
+fork
+  :Schickt der Studentin eine Bestätigung mit iCal-Datei;
+fork again
+  :Benachrichtigt die Lehrperson;
+fork again
+  :Vermerkt das Zeitfenster als gebucht;
+end fork
+
+stop
+
+@enduml

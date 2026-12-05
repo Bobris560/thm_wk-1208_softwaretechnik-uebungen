@@ -29,10 +29,28 @@ den Erweiterungspunkt "Sprechstunde ausgebucht" ergänzt. Ohne ihn ist nicht
 erkennbar, an welcher Stelle der Use-Case durch die Warteliste erweitert wird.
 ## Aufgabe 2 — Aktivitätsdiagramm
 
-<!-- Schritt 4: Was stimmte am Diagramm des Agenten nicht, und was haben
-     Sie verbessert? -->
-
-- …
+- Verzweigungen: Jede Verzweigung wird wieder zusammengeführt. Die Anmeldung
+  ("Noch nicht angemeldet?") läuft in einer Raute zusammen. Bei "Zeitfenster
+  inzwischen vergeben?" ist es eine Schleife, der andere Zweig geht weiter.
+- Rückweg: Bei "inzwischen vergeben" führt der Pfeil zurück zu einer Raute vor
+  "Zeigt die freien Zeitfenster der Sprechstunde". Das ist die richtige Stelle,
+  denn die Beschreibung sagt, dass der Terminplaner die freien Zeitfenster
+  erneut zeigt.
+- "Zugleich": Die drei Aktionen nach der Buchung (Bestätigung mit iCal,
+  Lehrperson benachrichtigen, Zeitfenster vermerken) sind mit einer Gabelung
+  und einer Vereinigung gezeichnet. Danach folgt der Endknoten.
+- Unterschiede zu meiner Zeichnung: Ich hatte keine Bahnen "Studentin" und
+  "Terminplaner". Bei der Anmeldung hatte ich keine Verzweigung, sondern bin
+  immer durch "Hochschulkonto anmelden" gegangen, und zwar vor der Auswahl der
+  Sprechstunde. Die Beschreibung sagt aber, dass die Anmeldung nur nötig ist,
+  wenn die Studentin noch nicht angemeldet ist, und erst nach der Auswahl
+  kommt. Außerdem hatte ich eine zusätzliche Aktion "Buchung abschließen", die
+  in der Beschreibung nicht vorkommt. Vor "Zeitfenster anzeigen" fehlte mir die
+  Zusammenführung für den Rückweg.
+- Was am Diagramm des Agenten nicht stimmte: Fachlich habe ich nichts
+  Falsches gefunden. Die Verzweigung "inzwischen vergeben?" hat nur "ja" und
+  "nein" statt Wächtern wie [vergeben] und [frei]. Das ist weniger
+  aussagekräftig.
 
 **Die Änderung um die Warteliste:** …
 
